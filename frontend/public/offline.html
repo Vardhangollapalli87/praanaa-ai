@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PRAANA — Offline</title>
+  <style>
+    body { background:#060d18; color:#1d9e75; font-family:monospace;
+           display:flex; align-items:center; justify-content:center;
+           height:100vh; flex-direction:column; gap:16px; margin:0; }
+    h1 { font-size:2rem; letter-spacing:0.2em; }
+    p  { color:#4a6080; font-size:0.85rem; letter-spacing:0.1em; }
+    .dot { width:10px; height:10px; border-radius:50%; background:#1d9e75;
+           animation: pulse 1.5s ease-in-out infinite; display:inline-block; }
+    @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.2} }
+  </style>
+</head>
+<body>
+  <span class="dot"></span>
+  <h1>PRAANA</h1>
+  <p>OFFLINE MODE — Backend not reachable</p>
+  <p>Start the Python backend: uvicorn main:app --host 0.0.0.0 --port 8000</p>
+  <p>Then refresh this page.</p>
+</body>
+</html>

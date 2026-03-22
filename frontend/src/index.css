@@ -1,0 +1,35 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Self-hosted monospace font — works offline */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap');
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #060d18;
+  color: #c8d8e8;
+  /* Fallback stack works fully offline */
+  font-family: 'JetBrains Mono', 'Courier New', 'Lucida Console', monospace;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-track { background: #060d18; }
+::-webkit-scrollbar-thumb { background: #0f2035; border-radius: 2px; }
+
+@keyframes pulse-ring {
+  0%   { box-shadow: 0 0 0 0 rgba(226,75,74,0.6); }
+  70%  { box-shadow: 0 0 0 10px rgba(226,75,74,0); }
+  100% { box-shadow: 0 0 0 0 rgba(226,75,74,0); }
+}
+@keyframes blink  { 0%,100%{opacity:1} 50%{opacity:0.2} }
+@keyframes slide-up { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+@keyframes count-in { from{transform:scale(1.4);opacity:0} to{transform:scale(1);opacity:1} }
+
+.pulse-ring { animation: pulse-ring 1.5s ease-out infinite; }
+.blink      { animation: blink 1s step-end infinite; }
+.slide-up   { animation: slide-up 0.35s ease both; }
+.count-in   { animation: count-in 0.2s ease both; }
